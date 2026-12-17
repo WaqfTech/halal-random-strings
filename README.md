@@ -35,9 +35,9 @@ halal-random-strings/
 ├── halal-random-strings.go     # Core logic for string generation
 ├── halal-random-strings_test.go # Unit tests for the core logic
 ├── words.json                  # Centralized JSON file containing all word categories and generation rules
-├── LICENSE                     # GNU Affero General Public License v3.0 (AGPL-3.0)
+├── LICENSE                     # WaqfDPL-Mulzim 1.0 (English translation)
 ├── NOTICE                      # Upstream copyright and MIT license attribution
-├── WaqfDPL-1.0.md              # Waqf Digital Public License (Waqf-DPL 1.0) draft
+├── WaqfDPL-1.0.md              # WaqfDPL-Mulzim 1.0 (Arabic, authoritative)
 ├── SECURITY.md                 # Guidelines for reporting security vulnerabilities
 ├── go.mod
 └── go.sum
@@ -183,6 +183,6 @@ For full upstream MIT copyright and permission notices, see [NOTICE](NOTICE).
 
 ## License
 
-This project is licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE) with copyright (c) 2024-2026 WaqfTech.
+This project is licensed under the [Waqf Digital Public License, Level 2: Binding Waqf by Attribution (WaqfDPL-Mulzim 1.0)](https://waqftech.org/license/1.0), copyright (c) 2024-2026 WaqfTech.
 
-The moral foundation, spiritual principles, and ethical terms of endowment guiding this work are governed by the [Waqf Digital Public License (Waqf-DPL 1.0)](WaqfDPL-1.0.md), drafted by WaqfTech at [github.com/WaqfTech/waqf-license-draft](https://github.com/WaqfTech/waqf-license-draft).
+The English translation is in [LICENSE](LICENSE), and the authoritative Arabic text is in [WaqfDPL-1.0.md](WaqfDPL-1.0.md). Upstream MIT attribution remains in [NOTICE](NOTICE).
