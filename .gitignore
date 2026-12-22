@@ -15,3 +15,6 @@ generated.txt
 # Python validation cache
 __pycache__/
 *.pyc
+
+# Archived files
+rm/

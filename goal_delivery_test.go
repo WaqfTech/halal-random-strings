@@ -1,6 +1,7 @@
 package halalrandomstrings
 
 import (
+	"encoding/json"
 	"os"
 	"os/exec"
 	"strconv"
@@ -386,23 +387,64 @@ func TestGoal_12_HardenD1ScriptsAndArchitecture(t *testing.T) {
 
 // TestGoal_13_HarmonizeLicensingAndSecurityPolicy verifies license attribution and security docs.
 func TestGoal_13_HarmonizeLicensingAndSecurityPolicy(t *testing.T) {
-	licenseData, err := os.ReadFile("LICENSE")
+	waqfLicense, err := os.ReadFile("LICENSE.md")
 	if err != nil {
-		t.Fatal(err)
+		t.Fatalf("LICENSE.md is missing: %v", err)
 	}
-	if !strings.Contains(string(licenseData), "WaqfTech") {
-		t.Error("LICENSE must attribute WaqfTech")
-	}
-	if !strings.Contains(string(licenseData), "WaqfDPL-Mulzim 1.0") {
-		t.Error("LICENSE must contain WaqfDPL-Mulzim 1.0 text")
+	if !strings.Contains(string(waqfLicense), "WaqfDPL-Khayri-Mulzim 1.0") {
+		t.Error("LICENSE.md must declare WaqfDPL-Khayri-Mulzim 1.0")
 	}
 
-	waqfLicense, err := os.ReadFile("WaqfDPL-1.0.md")
+	manifestData, err := os.ReadFile("WAQF-DPL.jsonc")
 	if err != nil {
-		t.Fatalf("WaqfDPL-1.0.md is missing: %v", err)
+		t.Fatalf("WAQF-DPL.jsonc is missing: %v", err)
 	}
-	if !strings.Contains(string(waqfLicense), "WaqfDPL-Mulzim 1.0") {
-		t.Error("WaqfDPL-1.0.md must contain WaqfDPL-Mulzim 1.0 text")
+	var manifest struct {
+		Schema             string `json:"$schema"`
+		SchemaVersion      int    `json:"schemaVersion"`
+		LicenseLevel       string `json:"licenseLevel"`
+		BaseLevel          string `json:"baseLevel"`
+		CustomCondition    string `json:"customCondition"`
+		Licensor           string `json:"licensor"`
+		EffectiveDate      string `json:"effectiveDate"`
+		LicenseFile        string `json:"licenseFile"`
+		LicenseUrl         string `json:"licenseUrl"`
+		LicenseEvidenceUrl string `json:"licenseEvidenceUrl"`
+		Work               struct {
+			Name string `json:"name"`
+			Repo string `json:"repo"`
+			Site string `json:"site"`
+		} `json:"work"`
+	}
+	if err := json.Unmarshal(manifestData, &manifest); err != nil {
+		t.Fatalf("WAQF-DPL.jsonc must be valid JSON: %v", err)
+	}
+	if manifest.Schema != "https://waqftech.org/schemas/waqf-dpl-1.0.json" {
+		t.Errorf("unexpected $schema: %q", manifest.Schema)
+	}
+	if manifest.SchemaVersion != 1 {
+		t.Errorf("unexpected schemaVersion: %d", manifest.SchemaVersion)
+	}
+	if manifest.LicenseLevel != "WaqfDPL-Khayri-Mulzim 1.0" {
+		t.Errorf("unexpected licenseLevel: %q", manifest.LicenseLevel)
+	}
+	if manifest.BaseLevel != "" || manifest.CustomCondition != "" {
+		t.Errorf("standard level must omit baseLevel and customCondition")
+	}
+	if manifest.Licensor != "WaqfTech" {
+		t.Errorf("unexpected licensor: %q", manifest.Licensor)
+	}
+	if manifest.LicenseFile != "LICENSE.md" {
+		t.Errorf("unexpected licenseFile: %q", manifest.LicenseFile)
+	}
+	if manifest.LicenseUrl != "https://waqftech.org/license/1.0" {
+		t.Errorf("unexpected licenseUrl: %q", manifest.LicenseUrl)
+	}
+	if manifest.LicenseEvidenceUrl != "https://github.com/WaqfTech/halal-random-strings/blob/main/LICENSE.md" {
+		t.Errorf("unexpected licenseEvidenceUrl: %q", manifest.LicenseEvidenceUrl)
+	}
+	if manifest.Work.Name == "" || manifest.Work.Repo == "" || manifest.Work.Site == "" {
+		t.Errorf("work metadata must be populated: %+v", manifest.Work)
 	}
 
 	secData, err := os.ReadFile("SECURITY.md")

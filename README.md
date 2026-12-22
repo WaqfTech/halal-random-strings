@@ -35,9 +35,9 @@ halal-random-strings/
 ├── halal-random-strings.go     # Core logic for string generation
 ├── halal-random-strings_test.go # Unit tests for the core logic
 ├── words.json                  # Centralized JSON file containing all word categories and generation rules
-├── LICENSE                     # WaqfDPL-Mulzim 1.0 (English translation)
+├── LICENSE.md                  # Waqf Digital Public License 1.0 (WaqfDPL-Khayri-Mulzim 1.0)
+├── WAQF-DPL.jsonc              # Machine-readable Waqf-DPL 1.0 license manifest
 ├── NOTICE                      # Upstream copyright and MIT license attribution
-├── WaqfDPL-1.0.md              # WaqfDPL-Mulzim 1.0 (Arabic, authoritative)
 ├── SECURITY.md                 # Guidelines for reporting security vulnerabilities
 ├── go.mod
 └── go.sum
@@ -183,6 +183,12 @@ For full upstream MIT copyright and permission notices, see [NOTICE](NOTICE).
 
 ## License
 
-This project is licensed under the [Waqf Digital Public License, Level 2: Binding Waqf by Attribution (WaqfDPL-Mulzim 1.0)](https://waqftech.org/license/1.0), copyright (c) 2024-2026 WaqfTech.
+This work is an endowment (waqf) dedicated to God Almighty under the terms of
+the Waqf Digital Public License - Version 1.0: Binding Charitable Waqf by
+Attribution (WaqfDPL-Khayri-Mulzim 1.0).
+Full license text and guide: https://waqftech.org/en/license
 
-The English translation is in [LICENSE](LICENSE), and the authoritative Arabic text is in [WaqfDPL-1.0.md](WaqfDPL-1.0.md). Upstream MIT attribution remains in [NOTICE](NOTICE).
+Copyright (c) 2024-2026 WaqfTech. See [LICENSE.md](LICENSE.md) for the
+authoritative Arabic legal text and [WAQF-DPL.jsonc](WAQF-DPL.jsonc) for the
+machine-readable manifest. Upstream MIT attribution for `hotdiva2000` remains in
+[NOTICE](NOTICE).
